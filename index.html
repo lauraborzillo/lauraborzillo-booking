@@ -767,7 +767,7 @@
   <!-- ═══════════════════════════════════════════════════════ -->
   <!-- SUMMARY VIEW -->
   <!-- ═══════════════════════════════════════════════════════ -->
-  <div id="summary-view">
+  <div id="summary-view" style="display:none;">
     <div class="thankyou">
       <span class="heart">♡</span>
       <h2>You're all done!</h2>
@@ -1260,11 +1260,13 @@ function submitForm() {
 
   emailjs.send('service_dmjjo89', 'template_21brpqh', templateParams)
     .then(() => {
-      document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
       document.getElementById('stepDots').style.display = 'none';
       document.getElementById('stepLabel').style.display = 'none';
       document.getElementById('progressBar').style.width = '100%';
-      document.getElementById('summary-view').style.display = 'block';
+      document.querySelectorAll('.step').forEach(s => { s.style.display = 'none'; s.classList.remove('active'); });
+      const sv = document.getElementById('summary-view');
+      sv.style.display = 'block';
+      sv.style.visibility = 'visible';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, (error) => {
       console.error('EmailJS error:', error);
