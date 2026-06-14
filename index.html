@@ -1267,8 +1267,7 @@ async function submitForm() {
       renderSummary(data);
       document.getElementById('summary-view').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    })
-    .catch((error) => {
+    }, (error) => {
       console.error('EmailJS error:', error);
       submitBtn.textContent = 'Submit Booking Details';
       submitBtn.disabled = false;
