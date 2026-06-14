@@ -1225,22 +1225,56 @@ async function submitForm() {
   submitBtn.disabled = true;
   submitBtn.style.opacity = '0.7';
 
-  const subject = encodeURIComponent('Bridal Booking Details from ' + (data['Full Name'] || 'Client'));
-  const body = encodeURIComponent(
-    'BRIDAL BOOKING DETAILS\n\n' + Object.entries(data).map(([k,v]) => k + ': ' + v).join('\n')
-  );
+  const templateParams = {
+    from_name: data['Full Name'] || '—',
+    from_email: data['Email'] || '—',
+    phone: data['Phone'] || '—',
+    wedding_date: data['Wedding Date'] || '—',
+    getting_ready_address: data['Getting Ready Address'] || '—',
+    venue_name: data['Venue Name'] || '—',
+    ceremony_time: data['Ceremony Time'] || '—',
+    ready_by_time: data['Ready By Time'] || '—',
+    getting_dressed: data['Getting Dressed at Location'] || '—',
+    departure_time: data['Departure Time'] || '—',
+    access_restrictions: data['Access Restrictions'] || '—',
+    access_notes: data['Access Notes'] || '—',
+    parking: data['Parking'] || '—',
+    parking_notes: data['Parking Notes'] || '—',
+    photographer_arriving: data['Photographer Arriving'] || '—',
+    photographer_name: data['Photographer Name'] || '—',
+    photographer_arrival_time: data['Photographer Arrival Time'] || '—',
+    other_vendors: data['Other Vendors'] || '—',
+    number_hair: data['Number Requiring Hair'] || '—',
+    number_makeup: data['Number Requiring Makeup'] || '—',
+    party_list: data['Party List'] || '—',
+    hair_inspo: data['Bridal Hair Inspo'] || '—',
+    hair_inspo_link: data['Bridal Hair Inspo Link'] || '—',
+    makeup_inspo: data['Bridal Makeup Inspo'] || '—',
+    makeup_inspo_link: data['Bridal Makeup Inspo Link'] || '—',
+    trial_had: data['Trial Had'] || '—',
+    book_trial: data['Book Trial'] || '—',
+    trial_changes: data['Trial Changes'] || '—',
+    additional_notes: data['Additional Notes'] || '—',
+    all_details: Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n')
+  };
 
-  window.location.href = `mailto:laura.borzillo@hotmail.com?subject=${subject}&body=${body}`;
-
-  setTimeout(() => {
-    document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
-    document.getElementById('stepDots').style.display = 'none';
-    document.getElementById('stepLabel').style.display = 'none';
-    document.getElementById('progressBar').style.width = '100%';
-    renderSummary(data);
-    document.getElementById('summary-view').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, 1000);
+  emailjs.send('service_dmjjo89', 'template_21brpqh', templateParams)
+    .then(() => {
+      document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+      document.getElementById('stepDots').style.display = 'none';
+      document.getElementById('stepLabel').style.display = 'none';
+      document.getElementById('progressBar').style.width = '100%';
+      renderSummary(data);
+      document.getElementById('summary-view').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+    .catch((error) => {
+      console.error('EmailJS error:', error);
+      submitBtn.textContent = 'Submit Booking Details';
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+      alert('Something went wrong sending your booking details. Please try again or contact me directly.');
+    });
 }
 
 // ═══════════════════════════════════════════════════
@@ -1289,5 +1323,7 @@ function copySummary() {
 // ═══════════════════════════════════════════════════
 updateProgress();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('Y97UPChtxPADRdVZ9');</script>
 </body>
 </html>
