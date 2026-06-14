@@ -1215,7 +1215,7 @@ function renderSummary(data) {
 // ═══════════════════════════════════════════════════
 // SUBMIT — sends to Formspree then shows summary
 // ═══════════════════════════════════════════════════
-async function submitForm() {
+function submitForm() {
   if (!validateStep(9)) return;
 
   const data = collectAll();
